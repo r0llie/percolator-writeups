@@ -192,6 +192,23 @@ Principal came back whole — 170.00 USDC in, 169.70 out, the $0.30 difference b
 
 Market parameters of H: `imBps = 1000`, `mmBps = 500`, `liqFeeBps = 50`, `tradeFeeBps = 2`, `maxMoveBps = 100`, `maxInsDrawBps = 2500`, `maxStaleness = 9000`.
 
-Our own accounts and transaction signatures are available on request — this post is about the mechanism, not about doxxing a burner that took nothing.
+## Appendix B — transaction trail (mainnet)
+
+Every row below is a confirmed mainnet transaction from the exercise, verified with `getTransaction`. Append the signature to `https://solscan.io/tx/` to inspect it.
+
+| step | slot | signature |
+|---|---|---|
+| create hostile market A | 474,312,921 | `2AtHufJkWdu6iDWVC9sEJYPZX9FqKy47ytUfefoLt72JD51MhrjxfxVB5gagBGYVPzxwXBn64w7obU1FdGN7Wci9` |
+| create decoy market D | 474,312,936 | `4WLToMDxqLVJy8xTB8PppxMicYdkEehS8WeAFtRdHiP4VPo2xLZ6HqUMuUgxBHSfASdhyXNtnGREwM8jqzGrpaZY` |
+| drain step 0 (`capital` begins to fall) | 474,313,209 | `25orseZUZv512FN8CeajiCbS26yTpFcEfZVXy53VPgh84J2tffVdG7mfkmyJkmiwma7TjWMwonPrDcJrmQWN6bZC` |
+| drain step 4 | 474,313,396 | `223B4smLAYvpjkXoCrMwn11sGMxqjJ8GFapPRAmxjPM59tn8cKuHTzLPUjEBmgJ7FpQEdJb5CECt78pvF2Twza8D` |
+| bilateral close #1 (8000 long ↔ 5000 short) | 474,321,437 | `33Ao49VDB5zgFRJLdWjoiKsDSWtCEojLKiiAtSoBAEZ7KQ13Qqefs395uRLujWmnhFj7q5BCNZnCKCp7aNyda9Wk` |
+| bilateral close #2 | 474,321,441 | `23nzUkXeFT3gLW3Zg2JPkq91CnPR5cTF68dnsivdNznqY1Zf7KcqbmRsnt1BXrco9NrWXXtWnJuoDpxFjUazD6a8` |
+| bilateral close #3 (both sides flat) | 474,321,452 | `5AzMdunw5LSXuNv7aB3AgRi7LVgBoZnjggF2rNK3Rz6ELNHheuESYUBP2fQLuZGbFsXHf5E4MdK78pUcfyxHGAze` |
+| decoy leg close (`maxStaleness = 1` market) | 474,321,542 | `87HJfS9yQbwiLQ3oowiwHWDXEpTxjHuZy7TfRKf3mRez6ZemtTmjpQYoKHocspXnLUu5YMxzzPPZpKsuD24APMo` |
+| market close A (rent reclaimed) | 474,322,056 | `3n39LVfXfpPh8NXU7suwynLChHujdmUnkQ79de9rco1awCScnZjEK4X6XR4bXUFDvsguTT6VBG3Nyv6SSGk8TbMS` |
+| market close D (rent reclaimed) | 474,322,122 | `4zz4rDBar3iCQks1a5jxgH4EZmyT3ZyZJHEpDDAdPmXE84VytqdvxwUq78akovzLSyYdn898ZXCECRCeWuxKdmYm` |
+
+The fee payer of every transaction above is a burner created for this exercise and used for nothing else. All of its positions were closed; the only thing it still holds is the principal it withdrew from those closed accounts. The full ~60-transaction trail (setup, 28-step drain, withdrawals, 8 portfolio closes, 4 market closes) is available on request.
 
 *No funds were taken from any prize. No user funds were touched. All accounts created for this exercise were closed.*
